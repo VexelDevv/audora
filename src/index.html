@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e0c">
+  <title>Audora — Audio, made simple.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><i></i><i></i><i></i><i></i></div>
+        <span class="brand-name">audora<span>.</span></span>
+        <span class="brand-divider"></span>
+        <span class="brand-caption">AUDIO CONVERTER</span>
+      </div>
+      <div class="window-controls">
+        <button data-window="minimize" aria-label="Minimize">−</button>
+        <button data-window="maximize" aria-label="Maximize">□</button>
+        <button data-window="close" aria-label="Close">×</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span></span> YOUR FILES, JUST THE WAY YOU WANT THEM</div>
+        <h1>Audio, made <em>simple.</em></h1>
+        <p>Pull the sound from almost anything. Drop in your media, choose your quality, and let Audora take care of the rest.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="section-head">
+          <div><label>01 <i>·</i> YOUR FILES</label><h2>Build your queue</h2></div>
+          <div class="queue-count"><strong id="queue-count">0</strong> FILES ADDED</div>
+        </div>
+
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          </div>
+          <div class="drop-copy"><strong>Drop your files here</strong><span>Audio or video. One file or a whole batch.</span></div>
+          <button id="browse" class="button button-outline" type="button">Browse files <b>↗</b></button>
+          <small>MP3 · M4A · WAV · FLAC · AAC · MP4 · MOV · MKV · AND MORE</small>
+        </div>
+
+        <div id="queue" class="queue" aria-live="polite"></div>
+
+        <div class="settings-grid">
+          <div class="setting-card">
+            <label>02 <i>·</i> OUTPUT QUALITY</label>
+            <div class="select-wrap">
+              <select id="bitrate">
+                <option value="320">320 kbps · Highest quality</option>
+                <option value="256">256 kbps · Very high</option>
+                <option value="192" selected>192 kbps · Balanced</option>
+                <option value="128">128 kbps · Smaller files</option>
+              </select>
+              <span>⌄</span>
+            </div>
+            <p>MP3 · Stereo · Constant bitrate</p>
+          </div>
+          <div class="setting-card">
+            <label>03 <i>·</i> SAVE LOCATION</label>
+            <div class="destination">
+              <span class="folder-glyph">↳</span>
+              <strong id="destination-label">Downloads / Audora</strong>
+              <button id="change-folder" class="text-button" type="button">Change</button>
+            </div>
+            <p>Your original files stay untouched.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="privacy"><span>⌑</span> Everything stays on your device.</div>
+          <div class="action-buttons">
+            <button id="clear" class="button button-quiet" type="button" disabled>Clear queue</button>
+            <button id="convert" class="button button-primary" type="button" disabled>Convert to MP3 <b>↗</b></button>
+            <button id="cancel" class="button button-danger" type="button" hidden>Cancel conversion</button>
+          </div>
+        </div>
+
+        <div id="overall-progress" class="overall-progress" hidden>
+          <div><span id="progress-label">Preparing your audio…</span><strong id="progress-percent">0%</strong></div>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+        </div>
+      </section>
+
+      <footer><span>MADE FOR THE SOUND OF THINGS.</span><span>POWERED BY FFMPEG <i>·</i> BUILT WITH CARE</span></footer>
+    </main>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
