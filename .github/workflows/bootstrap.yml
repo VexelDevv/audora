@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".bootstrap/payload/04"
+      - ".bootstrap/payload/03c"
 
 permissions:
   contents: write
@@ -27,7 +27,7 @@ jobs:
         shell: pwsh
         run: |
           $parts = Get-ChildItem ".bootstrap/payload" -File | Sort-Object Name
-          if ($parts.Count -ne 5) { throw "Expected 5 source chunks, found $($parts.Count)." }
+          if ($parts.Count -ne 11) { throw "Expected 11 source chunks, found $($parts.Count)." }
           $builder = [System.Text.StringBuilder]::new()
           foreach ($part in $parts) {
             [void]$builder.Append((Get-Content $part.FullName -Raw))
