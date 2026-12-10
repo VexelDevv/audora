@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".bootstrap/payload/03f"
+      - ".bootstrap/data/14"
 
 permissions:
   contents: write
@@ -26,8 +26,8 @@ jobs:
       - name: Restore project source
         shell: pwsh
         run: |
-          $parts = Get-ChildItem ".bootstrap/payload" -File | Sort-Object Name
-          if ($parts.Count -ne 18) { throw "Expected 18 source chunks, found $($parts.Count)." }
+          $parts = Get-ChildItem ".bootstrap/data" -File | Sort-Object Name
+          if ($parts.Count -ne 15) { throw "Expected 15 source chunks, found $($parts.Count)." }
           $builder = [System.Text.StringBuilder]::new()
           foreach ($part in $parts) {
             [void]$builder.Append((Get-Content $part.FullName -Raw))
@@ -38,7 +38,6 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Could not extract the Audora source archive." }
           Remove-Item -Recurse -Force ".bootstrap"
           Remove-Item -Force "audora-source.tar.xz"
-          Remove-Item -Force ".github/workflows/bootstrap.yml"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
