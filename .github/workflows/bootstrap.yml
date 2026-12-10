@@ -27,7 +27,7 @@ jobs:
         shell: pwsh
         run: |
           $parts = Get-ChildItem ".bootstrap/payload" -File | Sort-Object Name
-          if ($parts.Count -ne 17) { throw "Expected 17 source chunks, found $($parts.Count)." }
+          if ($parts.Count -ne 18) { throw "Expected 18 source chunks, found $($parts.Count)." }
           $builder = [System.Text.StringBuilder]::new()
           foreach ($part in $parts) {
             [void]$builder.Append((Get-Content $part.FullName -Raw))
