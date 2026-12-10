@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".bootstrap/payload/06"
+      - ".bootstrap/payload/04"
 
 permissions:
   contents: write
